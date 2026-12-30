@@ -53,6 +53,8 @@ async function main() {
                     parts: [{ text: response.text }],
                 }
             );
+
+            
         } catch (error) {
             console.error("Error:", error.message);
             console.error("Status:", error.status ?? "Unknown");

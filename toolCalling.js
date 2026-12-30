@@ -27,7 +27,31 @@ async function weatherInformation({city}) {
 }
 
 
+async function getProductPrice({productName}) {
+  if(productName.toLowerCase() === "iphone") {
+    return {
+      productName: "iPhone",
+      price: 70000,
+      currency: "INR",
+    };
+  }
+}
 
+
+const getProductPriceTool = {
+  name: "getProductPrice",
+  description: "Get the price of a product",
+  parameters: {
+    type: Type.OBJECT,
+    properties: {
+      productName: {
+        type: Type.STRING,
+        description: "The name of the product for which to get the price"
+      }
+    },
+    required: ['productName']
+  }
+};
 
 
 // cryptcurrency wale ki information karke
@@ -48,6 +72,7 @@ const cryptoInfo = {
 }
 
 
+
 const weatherInfo = {
     name: "weatherInformation",
     description: "You can get the current weather information of any city like london, goa etc",
@@ -65,13 +90,14 @@ const weatherInfo = {
 
 
 const tools = [{
-    functionDeclarations: [cryptoInfo,weatherInfo]
+    functionDeclarations: [cryptoInfo,weatherInfo,getProductPriceTool]
 }];
 
 
 const toolFunctions = {
     "cryptoCurrency": cryptoCurrency,
-    "weatherInformation":weatherInformation
+    "weatherInformation":weatherInformation,
+    "getProductPrice": getProductPrice
 }
 
 const History = [];
